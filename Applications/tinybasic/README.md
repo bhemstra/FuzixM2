@@ -51,3 +51,8 @@ with `BREAK`.
 50 IF G>N PRINT "LOWER"; GOTO 30
 60 PRINT "RIGHT IN ", T, " GUESSES"
 ```
+
+## Licence
+
+MIT, see `LICENCE`. The code is new; only the language follows Li-Chen
+Wang's Palo Alto Tiny BASIC.

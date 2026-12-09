@@ -1,6 +1,8 @@
 ;
 ;	Palo Alto Tiny BASIC for Fuzix (Z80)
 ;
+;	Copyright (c) 2026 bhemstra. MIT licence, see LICENCE.
+;
 ;	A new implementation of the language Li-Chen Wang published in
 ;	1976 (Dr. Dobb's Journal, public domain): 16 bit integers, the
 ;	variables A-Z, one array @(n), and
