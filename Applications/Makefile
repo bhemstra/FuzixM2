@@ -2,7 +2,7 @@
 APPS = util cmd sh games cave cpm v7games games cursesgames \
        netd MWC flashrom ue cpmfs plato \
        emulators cpnet dw assembler CC cpp ar \
-       2048 db
+       2048 db tinybasic
 
 .PHONY: $(APPS)
 
@@ -80,6 +80,9 @@ ar:
 db:
 	+(cd db; $(MAKE) -f Makefile.$(USERCPU))
 
+tinybasic:
+	+(cd tinybasic; $(MAKE) -f Makefile.$(USERCPU))
+
 clean:
 	(cd util; $(MAKE) -f Makefile.$(USERCPU) clean)
 	(cd V7/cmd; $(MAKE) -f Makefile.$(USERCPU) clean)
@@ -105,3 +108,4 @@ clean:
 	(cd dw; $(MAKE) -f Makefile.$(USERCPU) clean)
 	(cd ar; $(MAKE) -f Makefile.$(USERCPU) clean)
 	(cd db; $(MAKE) -f Makefile.$(USERCPU) clean)
+	(cd tinybasic; $(MAKE) -f Makefile.$(USERCPU) clean)
