@@ -4,11 +4,11 @@
 ;
 ; The language, the error messages and the structure of the interpreter
 ; follow Li-Chen Wang's Palo Alto Tiny BASIC (Dr. Dobb's Journal, May
-; 1976; "@COPYLEFT ALL WRONGS RESERVED"). This file is the same program
-; as NBASIC/CMD, the version for MyDOS/80: the same code, labels, tables
-; and messages. Only the interface differs: NBASIC asks MyDOS/80 for every
-; service with LD A,service / CALL svc, and here svc (at the end of the
-; code, "The Fuzix interface") does the same with Fuzix system calls.
+; 1976; "@COPYLEFT ALL WRONGS RESERVED"). This file is (almost) the same
+; program as NBASIC/CMD, the version for MyDOS/80. Only the interface 
+; differs: NBASIC asks MyDOS/80 for every service with LD A,service / 
+; CALL svc, and here svc (at the end of the code, "The Fuzix interface") 
+; does the same with Fuzix system calls.
 ;
 ; Added to the 1976 language: SAVE, LOAD, BYE, END, POKE, PEEK, USR,
 ; THEN after IF (optional), <> next to #, and BREAK/pause during RUN and
@@ -33,7 +33,7 @@ BUFLEN          .equ 72              ; characters in an input line
 STKSIZE         .equ 1024            ; stack for expressions, FOR and GOSUB
 STKMRG          .equ 80              ; SORRY when the stack comes this close
 
-; the MyDOS/80 services NBASIC uses, as svc numbers here
+; the svc numbers here 
 NA_INFO         .equ 0
 NA_EXIT         .equ 1
 NA_MEMTOP       .equ 2
@@ -127,10 +127,7 @@ rel3:   ld (fz_sp),sp               ; argc, argv[] above it
 ; =====================================================================
 ; Start
 ; =====================================================================
-main:   ld a,NA_INFO
-        call svc
-        ret c                       ; not MyDOS/80: do nothing
-        ld hl,vbegin                ; clear all variables
+main:   ld hl,vbegin                ; clear all variables
         ld de,vbegin+1
         ld bc,vend-vbegin-1
         ld (hl),0
@@ -1880,7 +1877,6 @@ uc6:    pop de
         ret
 
 ; chkbrk: BREAK stops the program; another key pauses until the next.
-; Every 8th call asks MyDOS/80.
 
 chkbrk: ld a,(v_brkc)
         inc a
@@ -2392,8 +2388,7 @@ zfw2:    pop hl
         pop de
         ret
 
-; FCLOSE, and DISCARD (MyDOS/80 drops a file being written; here what
-; was written stays): E = handle
+; FCLOSE, and DISCARD, E = handle
 fz_discard:
 fz_fclose:
         push bc
