@@ -1,11 +1,12 @@
 # Palo Alto Tiny BASIC for Fuzix
 
 `tbasic` is an implementation of Palo Alto Tiny BASIC, the language
-Li-Chen Wang published in Dr. Dobb's Journal in 1976 and put in the public
-domain. TRS-80 Level I BASIC was derived from it. This version is written
-from scratch in Z80 assembler and talks to the Fuzix kernel directly, so
-the whole program is under 3K and almost all of the 32K process is left
-for BASIC (`SIZE` shows about 28K free on the Model II).
+Li-Chen Wang published in Dr. Dobb's Journal in May 1976 ("@COPYLEFT ALL
+WRONGS RESERVED") and put in the public domain. TRS-80 Level I BASIC was
+derived from it. This version has a long history, has seen many iterations
+and is written in Z80 assembler and talks to the Fuzix kernel directly, 
+so the whole program is under 3K and almost all of the 32K process is 
+left for BASIC (`SIZE` shows about 28K free on the Model II).
 
 ```
 tbasic            start it
